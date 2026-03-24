@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Conceptual — La Ciencia · Ander-Egg</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#07080f;
+  --bg2:#0d0f17;
+  --bg3:#13151f;
+  --bg4:#181b26;
+  --text:#eee9dc;
+  --muted:#6a6760;
+  --dim:#202330;
+  --c1:#38c9b5;
+  --c2:#e9a825;
+  --c3:#e85060;
+  --c4:#9b8ef2;
+  --gold:#d4a853;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* ══ HERO ══ */
+.hero{
+  position:relative;min-height:320px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 20px 65px;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Solvay_conference_1927.jpg/1200px-Solvay_conference_1927.jpg');
+  background-size:cover;background-position:center 30%;
+  filter:brightness(0.1) saturate(0.15);
+}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--bg) 100%);}
+.hero-inner{position:relative;z-index:2;}
+.ey{font-size:9.5px;letter-spacing:5px;text-transform:uppercase;color:var(--c4);margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:14px;}
+.ey::before,.ey::after{content:'';width:28px;height:1px;background:currentColor;opacity:0.4;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,4.2rem);font-weight:600;line-height:1.08;letter-spacing:-0.5px;margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--c4);}
+.hero-sub{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:26px;}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.07);border-radius:100px;padding:6px 18px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,0.02);}
+.badge b{color:var(--text);}
+
+/* ══ MAPA ══ */
+.mapa{max-width:1260px;margin:0 auto;padding:54px 22px 80px;}
+
+/* ── NODO CENTRAL ── */
+.lv0{display:flex;justify-content:center;position:relative;}
+.lv0::after{content:'';position:absolute;bottom:-42px;left:50%;transform:translateX(-50%);width:2px;height:42px;background:linear-gradient(to bottom,var(--c4),rgba(155,142,242,0.06));}
+.n0{
+  background:linear-gradient(140deg,#17153a,#211c52);
+  border:1.5px solid rgba(155,142,242,0.45);
+  border-radius:22px;padding:28px 56px;text-align:center;max-width:460px;width:100%;
+  box-shadow:0 0 80px rgba(155,142,242,0.1);
+}
+.n0-icon{font-size:34px;display:block;margin-bottom:8px;}
+.n0-lbl{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--c4);display:block;margin-bottom:8px;}
+.n0 h2{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:700;margin-bottom:8px;}
+.n0 p{font-size:11.5px;color:var(--muted);line-height:1.65;max-width:300px;margin:0 auto;}
+
+/* ── BARRA H ── */
+.hbar{position:relative;height:42px;display:flex;align-items:flex-end;}
+.hbar-line{position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(to right,transparent 0%,var(--c1) 12%,var(--c1) 24%,var(--c2) 36%,var(--c2) 49%,var(--c3) 61%,var(--c3) 73%,var(--c4) 85%,var(--c4) 98%,transparent);opacity:0.33;}
+.hbar-legs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;}
+.leg{height:42px;display:flex;justify-content:center;}
+.leg::before{content:'';width:2px;background:linear-gradient(to bottom,rgba(255,255,255,0.15),rgba(255,255,255,0.02));}
+
+/* ── GRID PRINCIPAL ── */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+
+/* ── NODO SECUNDARIO ── */
+.n1{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;}
+.n1:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(0,0,0,0.55);z-index:5;position:relative;}
+.n1-img{position:relative;height:165px;overflow:hidden;flex-shrink:0;}
+.n1-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.42) saturate(0.55);transition:transform .45s,filter .3s;}
+.n1:hover .n1-img img{transform:scale(1.07);filter:brightness(0.54) saturate(0.7);}
+.n1-ov{position:absolute;inset:0;}
+.a1 .n1-ov{background:linear-gradient(150deg,rgba(56,201,181,0.22),rgba(7,8,15,0.9));}
+.a2 .n1-ov{background:linear-gradient(150deg,rgba(233,168,37,0.22),rgba(7,8,15,0.9));}
+.a3 .n1-ov{background:linear-gradient(150deg,rgba(232,80,96,0.22),rgba(7,8,15,0.9));}
+.a4 .n1-ov{background:linear-gradient(150deg,rgba(155,142,242,0.22),rgba(7,8,15,0.9));}
+.n1-head{position:absolute;bottom:12px;left:14px;right:14px;z-index:2;}
+.n1-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;opacity:0.2;margin-bottom:2px;}
+.a1 .n1-num{color:var(--c1);} .a2 .n1-num{color:var(--c2);} .a3 .n1-num{color:var(--c3);} .a4 .n1-num{color:var(--c4);}
+.n1-head h3{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;line-height:1.2;color:#fff;margin-bottom:4px;}
+.ntag{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:100px;display:inline-block;}
+.a1 .ntag{background:rgba(56,201,181,0.15);color:var(--c1);} .a2 .ntag{background:rgba(233,168,37,0.15);color:var(--c2);}
+.a3 .ntag{background:rgba(232,80,96,0.15);color:var(--c3);} .a4 .ntag{background:rgba(155,142,242,0.15);color:var(--c4);}
+.n1-bar{height:3px;flex-shrink:0;}
+.a1 .n1-bar{background:var(--c1);} .a2 .n1-bar{background:var(--c2);} .a3 .n1-bar{background:var(--c3);} .a4 .n1-bar{background:var(--c4);}
+.n1-desc{background:var(--bg2);padding:10px 14px 12px;font-size:10.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--dim);}
+
+/* ── CONECTORES ── */
+.conn{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.cleg{display:flex;justify-content:center;height:28px;}
+.cleg::before{content:'';width:2px;background:linear-gradient(to bottom,rgba(255,255,255,0.13),rgba(255,255,255,0.02));}
+
+/* ── NODO HOJA ── */
+.col{display:flex;flex-direction:column;gap:0;}
+.nh{background:var(--bg3);border-radius:11px;padding:11px 14px 12px;border:1px solid var(--dim);margin-bottom:10px;position:relative;overflow:hidden;}
+.nh::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.a1 .nh::after{background:var(--c1);} .a2 .nh::after{background:var(--c2);} .a3 .nh::after{background:var(--c3);} .a4 .nh::after{background:var(--c4);}
+.nh strong{display:block;font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px;padding-left:2px;}
+.nh span{font-size:10.5px;color:var(--muted);line-height:1.6;display:block;padding-left:2px;}
+.wire{width:2px;height:10px;margin:0 auto;opacity:0.12;margin-bottom:0;}
+.a1 .wire{background:var(--c1);} .a2 .wire{background:var(--c2);} .a3 .wire{background:var(--c3);} .a4 .wire{background:var(--c4);}
+
+/* ══ BLOQUE IMAGEN HORIZONTAL ══ */
+.img-banner{
+  border-radius:16px;overflow:hidden;position:relative;height:200px;
+  margin-top:50px;border:1px solid rgba(255,255,255,0.06);
+}
+.img-banner img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(0.35) saturate(0.4);}
+.img-banner-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,8,15,0.9) 0%,rgba(7,8,15,0.4) 50%,rgba(7,8,15,0.85) 100%);}
+.img-banner-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 40px;gap:20px;}
+.ibc-text h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:6px;color:var(--text);}
+.ibc-text p{font-size:11.5px;color:var(--muted);line-height:1.6;max-width:360px;}
+.ibc-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:340px;}
+.pill{
+  font-size:10.5px;padding:5px 14px;border-radius:100px;
+  border:1px solid;color:var(--text);white-space:nowrap;
+}
+.pill-1{border-color:rgba(56,201,181,0.35);background:rgba(56,201,181,0.06);}
+.pill-2{border-color:rgba(233,168,37,0.35);background:rgba(233,168,37,0.06);}
+.pill-3{border-color:rgba(232,80,96,0.35);background:rgba(232,80,96,0.06);}
+.pill-4{border-color:rgba(155,142,242,0.35);background:rgba(155,142,242,0.06);}
+
+/* ══ NUEVAS CASILLAS — FIGURAS CLAVE ══ */
+.section-title{
+  text-align:center;margin-top:62px;margin-bottom:24px;
+}
+.section-title span{font-size:9.5px;letter-spacing:4.5px;text-transform:uppercase;color:var(--muted);}
+.section-title h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--text);margin-top:6px;}
+
+.figuras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.figura{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);background:var(--bg2);transition:transform .3s,box-shadow .3s;}
+.figura:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,0.5);}
+.fig-img{height:140px;overflow:hidden;position:relative;}
+.fig-img img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.45) saturate(0.5);transition:transform .4s,filter .3s;}
+.figura:hover .fig-img img{transform:scale(1.06);filter:brightness(0.55) saturate(0.65);}
+.fig-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,8,15,0.1),rgba(7,8,15,0.75));}
+.fig-badge{position:absolute;bottom:10px;left:12px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 9px;border-radius:100px;}
+.fig-body{padding:14px 16px 16px;border-top:1px solid var(--dim);}
+.fig-body h4{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;margin-bottom:5px;color:var(--text);}
+.fig-body p{font-size:11px;color:var(--muted);line-height:1.6;}
+.fig-body .fig-aporte{display:inline-block;font-size:10px;margin-top:8px;padding:3px 10px;border-radius:100px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--muted);}
+
+/* ══ NUEVAS CASILLAS — CONCEPTOS EXTRA ══ */
+.extra{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:50px;}
+.extra-card{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);display:flex;gap:0;background:var(--bg2);}
+.ec-img{width:130px;flex-shrink:0;overflow:hidden;position:relative;}
+.ec-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.4) saturate(0.45);transition:transform .4s;}
+.extra-card:hover .ec-img img{transform:scale(1.08);}
+.ec-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,8,15,0.0),rgba(7,8,15,0.5));}
+.ec-body{padding:16px 18px;flex:1;}
+.ec-tag{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.ec-body h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;margin-bottom:6px;color:var(--text);}
+.ec-body p{font-size:11px;color:var(--muted);line-height:1.6;}
+.ec1 .ec-tag{color:var(--c1);} .ec2 .ec-tag{color:var(--c2);} .ec3 .ec-tag{color:var(--c3);} .ec4 .ec-tag{color:var(--c4);}
+
+/* ══ RELACIONES ══ */
+.rels{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:50px;}
+.rel{background:var(--bg3);border-radius:12px;padding:16px 18px;border:1px solid var(--dim);display:flex;gap:12px;align-items:flex-start;}
+.rel-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.rel h4{font-size:12.5px;font-weight:500;margin-bottom:4px;}
+.rel p{font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* ══ CITA ══ */
+.qt{max-width:620px;margin:64px auto 0;padding:0 20px;text-align:center;border-top:1px solid var(--dim);padding-top:56px;}
+.qt blockquote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;font-weight:300;color:var(--muted);line-height:1.8;position:relative;padding:0 22px;}
+.qt blockquote::before{content:'\201C';font-size:5rem;position:absolute;top:-22px;left:-6px;color:var(--c4);opacity:0.14;font-style:normal;}
+.qt cite{display:block;margin-top:20px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--c4);}
+
+/* ══ FOOTER AUTOR ══ */
+.footer-autor{
+  margin-top:64px;
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border-top:1px solid var(--dim);
+  padding:38px 24px;
+  text-align:center;
+}
+.fa-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;}
+.fa-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:600;color:var(--text);
+  letter-spacing:1px;margin-bottom:6px;
+}
+.fa-name em{font-style:italic;color:var(--gold);}
+.fa-sub{font-size:11px;color:var(--muted);letter-spacing:2px;}
+.fa-divider{width:50px;height:2px;background:linear-gradient(to right,var(--c4),var(--gold));margin:14px auto;border-radius:2px;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:960px){
+  .grid4,.conn,.hbar-legs{grid-template-columns:repeat(2,1fr);}
+  .figuras{grid-template-columns:repeat(2,1fr);}
+  .hbar-line{left:25%;right:25%;}
+}
+@media(max-width:600px){
+  .grid4,.conn,.hbar-legs,.figuras,.extra,.rels{grid-template-columns:1fr;}
+  .hbar{display:none;}
+  .extra-card{flex-direction:column;}
+  .ec-img{width:100%;height:120px;}
+  .img-banner-content{flex-direction:column;align-items:flex-start;padding:20px;}
+  .ibc-pills{justify-content:flex-start;}
+  .hero h1{font-size:2rem;}
+  .n0{padding:22px 26px;}
+}
+
+/* ══ ANIMACIONES ══ */
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero-inner{animation:up .7s ease both;}
+.n0{animation:up .65s .1s ease both;}
+.a1{animation:up .6s .25s ease both;} .a2{animation:up .6s .35s ease both;}
+.a3{animation:up .6s .45s ease both;} .a4{animation:up .6s .55s ease both;}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-inner">
+    <p class="ey">Mapa Conceptual · Capítulo 1</p>
+    <h1>La Ciencia:<br><em>su método y origen</em></h1>
+    <p class="hero-sub">Métodos y Técnicas de Investigación Social II</p>
+    <div class="badge">📖 <b>Ezequiel Ander-Egg</b> &nbsp;·&nbsp; Lumen Humanitas, 2003</div>
+  </div>
+</div>
+
+<div class="mapa">
+
+<!-- ═══ NODO CENTRAL ═══ -->
+<div class="lv0">
+  <div class="n0">
+    <span class="n0-icon">🔬</span>
+    <span class="n0-lbl">Concepto central</span>
+    <h2>La Ciencia</h2>
+    <p>Forma o procedimiento para <strong>dar respuestas a preguntas y resolver problemas</strong>. Surgió de un largo proceso histórico impulsado por la necesidad humana de comprender la realidad y avanza siempre de problema en problema.</p>
+  </div>
+</div>
+
+<!-- barra h -->
+<div style="display:flex;justify-content:center;height:42px;">
+  <div style="width:2px;background:linear-gradient(to bottom,var(--c4),rgba(155,142,242,0.05));"></div>
+</div>
+<div class="hbar">
+  <div class="hbar-line"></div>
+  <div class="hbar-legs">
+    <div class="leg"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div>
+  </div>
+</div>
+
+<!-- ═══ NIVEL 1 — NODOS SECUNDARIOS ═══ -->
+<div class="grid4">
+
+  <div class="n1 a1">
+    <div class="n1-bar"></div>
+    <div class="n1-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Parthenon_from_west.jpg/800px-Parthenon_from_west.jpg" alt="Partenón de Atenas" loading="lazy">
+      <div class="n1-ov"></div>
+      <div class="n1-head">
+        <div class="n1-num">01</div>
+        <h3>Precursores del conocimiento</h3>
+        <span class="ntag">De la magia al logos</span>
+      </div>
+    </div>
+    <div class="n1-desc">El largo camino histórico que llevó al surgimiento de la ciencia moderna, desde los mitos hasta el pensamiento racional griego.</div>
+  </div>
+
+  <div class="n1 a2">
+    <div class="n1-bar"></div>
+    <div class="n1-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Sanzio_01_Plato_Aristotle.jpg/800px-Sanzio_01_Plato_Aristotle.jpg" alt="Platón y Aristóteles — Rafael" loading="lazy">
+      <div class="n1-ov"></div>
+      <div class="n1-head">
+        <div class="n1-num">02</div>
+        <h3>Factores que impulsan la ciencia</h3>
+        <span class="ntag">Contexto y paradigmas</span>
+      </div>
+    </div>
+    <div class="n1-desc">La ciencia no crece sola: múltiples fuerzas históricas, sociales, económicas y culturales condicionan su desarrollo.</div>
+  </div>
+
+  <div class="n1 a3">
+    <div class="n1-bar"></div>
+    <div class="n1-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Galileo_Galilei_by_Justus_Sustermans.jpg/800px-Galileo_Galilei_by_Justus_Sustermans.jpg" alt="Galileo Galilei" loading="lazy">
+      <div class="n1-ov"></div>
+      <div class="n1-head">
+        <div class="n1-num">03</div>
+        <h3>La revolución científica</h3>
+        <span class="ntag">Siglos XVI y XVII</span>
+      </div>
+    </div>
+    <div class="n1-desc">Los grandes hitos y figuras que configuraron la ciencia moderna, rompiendo con el saber fundado en autoridades.</div>
+  </div>
+
+  <div class="n1 a4">
+    <div class="n1-bar"></div>
+    <div class="n1-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Helix_nebula_-_the_eye_of_god_%28Hubble%29.jpg/800px-Helix_nebula_-_the_eye_of_god_%28Hubble%29.jpg" alt="Nebulosa Helix — Hubble" loading="lazy">
+      <div class="n1-ov"></div>
+      <div class="n1-head">
+        <div class="n1-num">04</div>
+        <h3>Mundo signado por la ciencia</h3>
+        <span class="ntag">Era del conocimiento</span>
+      </div>
+    </div>
+    <div class="n1-desc">Desde el siglo XVII, ciencia y técnica se fusionan en una reciprocidad que transforma radicalmente la sociedad.</div>
+  </div>
+
+</div>
+
+<!-- conectores -->
+<div class="conn">
+  <div class="cleg"></div><div class="cleg"></div><div class="cleg"></div><div class="cleg"></div>
+</div>
+
+<!-- ═══ NIVEL 2 — NODOS HOJA ═══ -->
+<div class="grid4">
+
+  <div class="col a1">
+    <div class="nh"><strong>🔮 Mitos y magia</strong><span>Primeras explicaciones de la realidad. La magia buscaba coercionar fuerzas sobrenaturales; los mitos narraban el origen de las cosas. Ambos intentaban responder las mismas preguntas que luego daría la ciencia.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🏛 Egipto y Mesopotamia <small style="opacity:.55">(5.000 a.C.)</small></strong><span>Sistema decimal, geometría, calendario de 365 días, predicción de eclipses, división del día en 24 horas y del círculo en 360°. Primer conocimiento sistematizado de la humanidad.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🏺 Grecia: el logos <small style="opacity:.55">(s. V a.C.)</small></strong><span><em>Aletheia</em>: "des-velar" la realidad usando la razón en lugar del mito. Los griegos desafiaron las explicaciones míticas y se preguntaron por qué ocurren las cosas.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>📐 Grandes pensadores griegos</strong><span>Tales (astronomía), Pitágoras (números y geometría), Empédocles (cuatro elementos), Demócrito (teoría atómica), Hipócrates (medicina observacional) y Aristóteles: <em>cognitio certum per causam</em>.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>📚 Edad Media y árabes</strong><span>Sin avances significativos en ciencia, pero los árabes preservaron el pensamiento griego y sustituyeron las cifras romanas por la numeración arábiga. Rogelio Bacon acuña el término "ciencia experimental".</span></div>
+  </div>
+
+  <div class="col a2">
+    <div class="nh"><strong>💡 La necesidad como motor</strong><span>Para Popper, "la ciencia sólo comienza con problemas" y progresa "de problemas a problemas de creciente profundidad". La necesidad humana de resolver situaciones concretas es la causa motriz fundamental del progreso científico.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🌍 Contexto sociocultural</strong><span>La ciencia emerge en un trasfondo sociocultural, mediatizada por seres humanos que enfrentan problemas concretos. Hay correlación directa entre el desarrollo científico y los cambios económicos, políticos y culturales de cada época.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🔄 Paradigmas — Thomas Kuhn</strong><span>Un paradigma es el conjunto de postulados, métodos, creencias y dogmas compartidos por una comunidad científica. Determina qué problemas existen y cómo deben resolverse dentro de cada disciplina.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>📊 Ciencia normal vs. extraordinaria</strong><span>Durante la ciencia normal el avance es acumulativo dentro del paradigma. Cuando ese paradigma entra en crisis surge la ciencia extraordinaria y se propone uno nuevo. El progreso es periódico, asimétrico y discontinuo.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🏛 Marcos institucionales</strong><span>La ciencia se produce dentro de condiciones políticas y sociales concretas. Las universidades, industrias, multinacionales y el complejo militar-industrial son los principales ámbitos de producción del conocimiento científico.</span></div>
+  </div>
+
+  <div class="col a3">
+    <div class="nh"><strong>🧲 Francis Bacon — método inductivo</strong><span>En su <em>Novum Organum</em> propone coleccionar hechos, acumular datos y multiplicar observaciones antes de formular axiomas. La experiencia es la única fuente de conocimiento; rechaza el saber fundado en argumentos de autoridad.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>💭 René Descartes — duda metódica</strong><span>Dudar de todo hasta llegar a una certeza irrefutable: <em>cogito ergo sum</em>. Establece la racionalidad científica basada en cimientos claros, distintos y ciertos. Sus demostraciones racionales son fuente de certezas universales.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>☀️ Copérnico <small style="opacity:.55">(1473-1543)</small></strong><span>Con su <em>De revolutionibus orbium caelestium</em> demuestra que la Tierra gira alrededor del Sol, rompiendo 13 siglos de geocentrismo. Da el "puntapié inicial" a la configuración de la ciencia moderna.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🪐 Kepler <small style="opacity:.55">(1571-1630)</small></strong><span>Formula las tres leyes del movimiento planetario: órbitas elípticas, áreas iguales en tiempos iguales y relación entre períodos y distancias. Demuestra que el razonamiento debe adaptarse a la realidad de los hechos.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🔭 Galileo <small style="opacity:.55">(1564-1642)</small></strong><span>Combina observación, matemáticas y experimentación en el método hipotético-deductivo. Afirma que el lenguaje de la naturaleza es la matemática. Integra ciencia y técnica usando el telescopio. Padre de la física moderna.</span></div>
+  </div>
+
+  <div class="col a4">
+    <div class="nh"><strong>🔗 Retroalimentación ciencia-técnica</strong><span>Desde el siglo XVII, ciencia y técnica se van ligando en una reciprocidad de funciones cada vez más estrecha. La ciencia deja de ser solo "conocer cosas" para adquirir una clara motivación de "hacer cosas" de forma práctica.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>⚡ Aceleración exponencial</strong><span>El tiempo entre un descubrimiento y su aplicación práctica se reduce drásticamente: vapor (120 años), fotografía (98), radio (35), transistores (5), circuito integrado (3), rayo láser (menos de 1 año). Curva imparable.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>⚠️ Esplendor y crisis</strong><span>La ciencia y la tecnología cambiaron la faz de la Tierra en menos de 400 años (esplendor), pero también son cuestionadas como causantes del deterioro del medio ambiente y del poder de destrucción bélica (crisis).</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🧬 Biología molecular y ADN</strong><span>El descubrimiento del ADN y el conocimiento del genoma humano nos colocan en el umbral del secreto de la vida. La biología molecular es hoy el epicentro de la "explosión científica" del siglo XXI.</span></div>
+    <div class="wire"></div>
+    <div class="nh"><strong>🌐 Era del conocimiento — s. XXI</strong><span>Vivimos en una "sociedad del conocimiento". No podemos entender el mundo sin comprender el significado de la ciencia y la tecnología, protagonistas medulares de nuestra vida personal, profesional y social.</span></div>
+  </div>
+
+</div>
+
+<!-- ═══ BANNER IMAGEN HORIZONTAL ═══ -->
+<div class="img-banner">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Solvay_conference_1927.jpg/1200px-Solvay_conference_1927.jpg" alt="Conferencia Solvay 1927 — los grandes científicos de la historia" loading="lazy">
+  <div class="img-banner-ov"></div>
+  <div class="img-banner-content">
+    <div class="ibc-text">
+      <h3>La ciencia avanza de problema en problema</h3>
+      <p>Conferencia Solvay, 1927. En ella estuvieron Einstein, Bohr, Curie, Heisenberg y Planck. Un ejemplo histórico de cómo la comunidad científica construye conocimiento colectivamente dentro de sus paradigmas.</p>
+    </div>
+    <div class="ibc-pills">
+      <span class="pill pill-1">Precursores</span>
+      <span class="pill pill-2">Paradigmas</span>
+      <span class="pill pill-3">Revolución científica</span>
+      <span class="pill pill-4">Era del conocimiento</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FIGURAS HISTÓRICAS CLAVE ═══ -->
+<div class="section-title">
+  <span>Figuras históricas</span>
+  <h2>Personajes clave del Capítulo 1</h2>
+</div>
+
+<div class="figuras">
+
+  <div class="figura">
+    <div class="fig-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Portrait_of_Sir_Francis_Bacon.jpg/800px-Portrait_of_Sir_Francis_Bacon.jpg" alt="Francis Bacon" loading="lazy">
+      <div class="fig-ov"></div>
+      <span class="fig-badge" style="background:rgba(56,201,181,0.15);color:var(--c1);border:1px solid rgba(56,201,181,0.3);">1561 – 1626</span>
+    </div>
+    <div class="fig-body">
+      <h4>Francis Bacon</h4>
+      <p>Filósofo inglés y padre del empirismo moderno. Su <em>Novum Organum</em> propuso el método inductivo como base del conocimiento científico, sustituyendo la autoridad de Aristóteles por la observación directa de la realidad.</p>
+      <span class="fig-aporte">⚗️ Método inductivo · Empirismo</span>
+    </div>
+  </div>
+
+  <div class="figura">
+    <div class="fig-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg/800px-Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg" alt="René Descartes" loading="lazy">
+      <div class="fig-ov"></div>
+      <span class="fig-badge" style="background:rgba(233,168,37,0.15);color:var(--c2);border:1px solid rgba(233,168,37,0.3);">1596 – 1650</span>
+    </div>
+    <div class="fig-body">
+      <h4>René Descartes</h4>
+      <p>"El patriarca de la modernidad" según Husserl. Con su duda metódica y el <em>cogito ergo sum</em> estableció los fundamentos de la racionalidad científica moderna, cuestionando todo conocimiento no verificable por la razón.</p>
+      <span class="fig-aporte">💭 Duda metódica · Racionalismo</span>
+    </div>
+  </div>
+
+  <div class="figura">
+    <div class="fig-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Galileo_Galilei_by_Justus_Sustermans.jpg/800px-Galileo_Galilei_by_Justus_Sustermans.jpg" alt="Galileo Galilei" loading="lazy">
+      <div class="fig-ov"></div>
+      <span class="fig-badge" style="background:rgba(232,80,96,0.15);color:var(--c3);border:1px solid rgba(232,80,96,0.3);">1564 – 1642</span>
+    </div>
+    <div class="fig-body">
+      <h4>Galileo Galilei</h4>
+      <p>Matemático, físico y astrónomo que imprimió un sello definitivo a la ciencia moderna. Su método hipotético-deductivo combinó observación, matemáticas y experimento. Procesado por la Inquisición en 1633; rehabilitado por la Iglesia en 1992.</p>
+      <span class="fig-aporte">🔭 Método hipotético-deductivo</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ NUEVAS CASILLAS: CONCEPTOS EXTRA ═══ -->
+<div class="section-title">
+  <span>Conceptos ampliados</span>
+  <h2>Ideas fundamentales del capítulo</h2>
+</div>
+
+<div class="extra">
+
+  <div class="extra-card ec1">
+    <div class="ec-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mural_del_mundo_griego.jpg/800px-Mural_del_mundo_griego.jpg" alt="Mundo helénico" loading="lazy">
+      <div class="ec-ov"></div>
+    </div>
+    <div class="ec-body">
+      <span class="ec-tag">Precursores</span>
+      <h4>El conocimiento racional autónomo</h4>
+      <p>En el siglo V a.C., en el mundo helénico, aparece la razón como la única vía de acceso a la verdad. Mediante la abstracción se formulan conceptos universales que trascienden los hechos particulares de la experiencia cotidiana.</p>
+    </div>
+  </div>
+
+  <div class="extra-card ec2">
+    <div class="ec-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Thomas_Kuhn.jpg/800px-Thomas_Kuhn.jpg" alt="Thomas Kuhn" loading="lazy">
+      <div class="ec-ov"></div>
+    </div>
+    <div class="ec-body">
+      <span class="ec-tag">Paradigmas</span>
+      <h4>La tesis de Thomas Kuhn</h4>
+      <p>La ciencia avanza acumulativamente en períodos normales, pero cuando el paradigma se vuelve insuficiente se producen rupturas: períodos de "ciencia extraordinaria" en que se propone un paradigma de recambio. El crecimiento es discontinuo.</p>
+    </div>
+  </div>
+
+  <div class="extra-card ec3">
+    <div class="ec-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg/800px-Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg" alt="Revolución científica" loading="lazy">
+      <div class="ec-ov"></div>
+    </div>
+    <div class="ec-body">
+      <span class="ec-tag">Revolución científica</span>
+      <h4>El Renacimiento y el Humanismo</h4>
+      <p>Crean el clima adecuado para la irrupción de la ciencia al superar la especulación abstracta y las explicaciones religiosas. Ya no se especula: se observan hechos y se reflexiona a partir de ellos. La razón reemplaza a la fe como criterio de verdad.</p>
+    </div>
+  </div>
+
+  <div class="extra-card ec4">
+    <div class="ec-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png/800px-DNA_Structure%2BKey%2BLabelled.pn_NoBB.png" alt="Estructura del ADN" loading="lazy">
+      <div class="ec-ov"></div>
+    </div>
+    <div class="ec-body">
+      <span class="ec-tag">Era del conocimiento</span>
+      <h4>La explosión científica del s. XXI</h4>
+      <p>La biología molecular es hoy el epicentro del avance. La química duplicó sus conocimientos en solo 20 años (1950–1970). Se ha llegado a poderes de magnificación de 5.000.000 con el microscopio electrónico. El progreso es impredecible.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ RELACIONES CLAVE ═══ -->
+<div class="section-title">
+  <span>Síntesis</span>
+  <h2>Relaciones clave del capítulo</h2>
+</div>
+<div class="rels">
+  <div class="rel"><div class="rel-dot" style="background:var(--c1);"></div><div><h4>Ciencia nace de preguntas</h4><p>Toda la historia precursora muestra que el saber avanza cuando el ser humano se interroga ante la realidad. La pregunta es el punto de partida de la ciencia como búsqueda de respuestas.</p></div></div>
+  <div class="rel"><div class="rel-dot" style="background:var(--c2);"></div><div><h4>Necesidad → Problema → Ciencia</h4><p>Popper y Ander-Egg coinciden: sin problema concreto no hay impulso científico. La necesidad humana es la causa motriz del progreso. La ciencia se configura respondiendo a los problemas de la historia.</p></div></div>
+  <div class="rel"><div class="rel-dot" style="background:var(--c3);"></div><div><h4>Razón + Experiencia = Método moderno</h4><p>Bacon aportó la inducción y la experiencia; Descartes, la razón deductiva. Galileo los unificó en el método hipotético-deductivo que sigue siendo la base de la ciencia experimental hasta hoy.</p></div></div>
+  <div class="rel"><div class="rel-dot" style="background:var(--c4);"></div><div><h4>Ciencia y sociedad se retroalimentan</h4><p>El desarrollo científico-tecnológico no es neutral: transforma la sociedad en todas sus dimensiones, y la sociedad a su vez condiciona qué se investiga, cómo y para quién. Ambas se producen mutuamente.</p></div></div>
+</div>
+
+<!-- ═══ CITA ═══ -->
+<div class="qt">
+  <blockquote>
+    "La ciencia es una historia de preguntas. Es el preguntar, a lo largo de los siglos, por el misterio de la realidad."
+  </blockquote>
+  <cite>— Ezequiel Ander-Egg · Capítulo 1</cite>
+</div>
+
+</div><!-- /mapa -->
+
+<!-- ══ FOOTER AUTOR ══ -->
+<div class="footer-autor">
+  <span class="fa-label">Elaborado por</span>
+  <div class="fa-name"><em>Esteban</em> Moreno</div>
+  <div class="fa-divider"></div>
+  <p class="fa-sub">Métodos y Técnicas de Investigación Social II · Ezequiel Ander-Egg · Vol. II · 2003</p>
+</div>
+
+</body>
+</html>
